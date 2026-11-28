@@ -293,7 +293,6 @@ jobs:
           repositories: |
             legion-code
             nidavellir
-            moneyball
             nemesis
             legion-landing
             storefronts
@@ -313,7 +312,6 @@ jobs:
           consumers=(
             legion-code
             nidavellir
-            moneyball
             nemesis
             legion-landing
             storefronts

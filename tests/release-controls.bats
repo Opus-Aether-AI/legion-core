@@ -340,9 +340,12 @@ EOF
     grep -q 'skip-github-release: true' "$release"
     grep -q '^  fleet-update:' "$release"
     local consumer
-    for consumer in legion-code nidavellir moneyball nemesis legion-landing storefronts webapp moneyball-product factory-ops; do
+    for consumer in legion-code nidavellir nemesis legion-landing storefronts webapp moneyball-product factory-ops; do
         [ "$(grep -c "^            ${consumer}$" "$release")" -eq 2 ]
     done
+    # moneyball is archived; dispatching to a read-only repo would abort the
+    # loop and leave every consumer after it un-notified.
+    [ "$(grep -c '^            moneyball$' "$release")" -eq 0 ]
     grep -q 'event_type: $event_type, client_payload:' "$release"
     grep -q 'workflow_dispatch:' "$REPO_ROOT/.github/workflows/validate.yml"
     grep -q 'workflow_dispatch:' "$REPO_ROOT/.github/workflows/legion-ci.yml"

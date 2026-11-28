@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.2](https://github.com/Opus-Aether-AI/legion-core/compare/v0.31.1...v0.31.2) (2026-11-28)
+
+
+### Fixed
+
+* **release:** wait for both registries before notifying consumers ([#222](https://github.com/Opus-Aether-AI/legion-core/issues/222)) ([e7c4541](https://github.com/Opus-Aether-AI/legion-core/commit/e7c4541acbc4da4a52b5283d48fd5bba1328d88b))
+
 ## [0.31.1](https://github.com/Opus-Aether-AI/legion-core/compare/v0.31.0...v0.31.1) (2026-11-20)
 
 

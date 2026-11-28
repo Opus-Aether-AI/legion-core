@@ -269,8 +269,20 @@ jobs:
     needs: [release-please, publish]
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Up to 20 minutes waiting for the registries, then the dispatches.
+    timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v5
+
+      # npm lists a new version minutes after `npm publish` returns, and every
+      # consumer installs it the moment it is notified. Notifying first made
+      # every fleet update from 0.29.2 to 0.31.1 fail with ETARGET.
+      - name: Wait until both registries serve the release
+        env:
+          RELEASE_VERSION: ${{ needs.release-please.outputs.version }}
+          GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/await-registry-version.sh @opus-aether-ai/legion-core "$RELEASE_VERSION"
+
       - name: Create fleet dispatch token
         id: fleet_bot
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0

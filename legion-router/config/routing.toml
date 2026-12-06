@@ -134,14 +134,18 @@ note = "Fast repository/system investigation: find evidence, do not mutate."
 
 # ── Frontend: correctness is VISUAL, so it routes by TASTE, not bulk coding ──
 # A rendered UI can't be verified from a diff (the reviewer can't see the pixels),
-# so frontend leans on the primary's judgement + a Cursor pass, verified by
-# SCREENSHOT (browser-patterns visual-regression), not diff-reading. Pairs with the
-# `impeccable` skill (shape -> craft -> polish). See docs/frontend-workflow.md.
+# so frontend leans on the primary's judgement + a frontier Claude polish pass,
+# verified by SCREENSHOT (browser-patterns visual-regression), not diff-reading.
+# Pairs two skills vendored in legion-code: `impeccable` owns the process
+# (shape -> craft -> polish), and `apple-design` is the reference for motion
+# (springs, interruptibility, press feedback), translucent materials (glass
+# chrome, material weight, reduced transparency and contrast), and size-specific
+# typography (tracking and leading). See legion-code docs/frontend-workflow.md.
 [archetypes.frontend-implement]
 executor = "self"
 model_ref = "claude_orchestrator"
 reasoning_effort = "high"
-note = "Layout / component structure / design intent stays with the primary (impeccable shape->craft). Frontend quality is taste, not throughput."
+note = "Layout / component structure / design intent stays with the primary (impeccable shape->craft, plus an apple-design material and motion brief: glass chrome and material weight, spring defaults, size-specific tracking and leading). Frontend quality is taste, not throughput."
 
 [archetypes.frontend-polish]
 executor = "claude"
@@ -149,14 +153,14 @@ model_ref = "claude_frontier"
 sandbox = "workspace-write"
 reasoning_effort = "high"
 fallback_refs = ["claude_default"]
-note = "The polish / a11y / responsive / motion pass runs on the FRONTIER Claude role via Claude Code (Fable 5.2 + impeccable = the best frontend craft combo), verified by screenshot. Claude models run on Claude Code, never Cursor."
+note = "The polish / a11y / responsive / motion pass runs on the FRONTIER Claude role via Claude Code (Fable 5.2 + impeccable + apple-design = the best frontend craft combo): motion, translucent materials, and typography are checked against apple-design, including the reduced-motion, reduced-transparency, and higher-contrast fallbacks, and verified by screenshot. Claude models run on Claude Code, never Cursor."
 
 [archetypes.frontend-review]
 executor = "claude"
 model_ref = "claude_default"
 sandbox = "read-only"
 reasoning_effort = "high"
-note = "Verify by SCREENSHOT (browser-patterns visual-regression), not by reading the diff. Signed off on Claude Code. This is a DIFFERENT model from the one that did the polish (claude_default = Opus 5.5 vs claude_frontier = Fable 5.2), so it is a genuine second lens within the Claude lineage; route to the Cursor or Codex review roles when cross-VENDOR independence matters."
+note = "Verify by SCREENSHOT (browser-patterns visual-regression), not by reading the diff. Check craft against impeccable, and materials and motion against apple-design from the screenshots (frame captures for motion): glass legibility and material weight, reduced-transparency and higher-contrast fallbacks, and springs that can be interrupted. Signed off on Claude Code. This is a DIFFERENT model from the one that did the polish (claude_default = Opus 5.5 vs claude_frontier = Fable 5.2), so it is a genuine second lens within the Claude lineage; route to the Cursor or Codex review roles when cross-VENDOR independence matters."
 
 [archetypes.write-tests]
 executor = "codex"
